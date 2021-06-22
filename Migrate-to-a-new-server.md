@@ -85,3 +85,10 @@ Log rotation for the Rails app and for Apache. Add the following in a file /etc/
     endscript
 }```
 
+`sudo mkdir -p /var/apps/ratings/shared/log`
+
+## Install MariaDB (open-source up to date MySQL fork)
+
+https://www.digitalocean.com/community/tutorials/how-to-install-mariadb-on-ubuntu-20-04
+
+`sudo apt-get install mariadb-server`
