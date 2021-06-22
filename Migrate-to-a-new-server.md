@@ -62,7 +62,7 @@ https://www.phusionpassenger.com/docs/advanced_guides/install_and_upgrade/apache
 
 Log rotation for the Rails app and for Apache. Add the following in a file /etc/logrotate.d/ratings:
 
-`/var/apps/ratings/shared/log/*log {
+```/var/apps/ratings/shared/log/*log {
     compress
     daily
     dateext
@@ -83,10 +83,5 @@ Log rotation for the Rails app and for Apache. Add the following in a file /etc/
     postrotate
         systemctl reload apache2 > /dev/null 2>/dev/null || true
     endscript
-}`
+}```
 
-
-
-
-
- 
