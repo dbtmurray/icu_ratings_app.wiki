@@ -12,12 +12,57 @@ This was the most involved part of the migration as the app was quite a few vers
 
 DOC spun up a new Linode server running Ubuntu 20.04 with a user dmurray.
 
+## Security stuff
+
+Differs from previous advice
+
+Ssh login is only by SSH key, and password is additionally needed for sudo.
+
+Configured ufw firewall: `sudo ufw allow OpenSSH; sudo ufw enable`
+
+Installed fail2ban: `sudo apt-get install fail2ban`. Left configuration at default.
+
 ## Install Ruby
 
 - allow installing ruby from brightbox packages. rbenv is also an option but takes ages (an hour?...)
 	- sudo apt-add-repository ppa:brightbox/ruby-ng
 - sudo apt-get update
 - install dependencies:
-	- sudo apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdm-dev software-properties-common ruby2.6 ruby2.6-dev
+	- sudo apt-get install -y autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdm-dev software-properties-common ruby2.6 ruby2.6-dev
+
+## Install and Configure Apache
+
+https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-ubuntu-20-04
+
+sudo apt-get install -y apache2
+sudo ufw allow 'Apache'
+sudo ufw allow 'Apache Secure'
+
+Apache config file is in /etc/apache2/apache2.conf: added `ServerName ratings2.icu.ie`. Skipped other config.
+
+skipped vhost configuration as we are just intending to run the one site here right now.
+
+create a directory for the apps: `sudo mkdir -p /var/apps/ratings`
+
+## Install Passenger
+
+https://www.phusionpassenger.com/docs/advanced_guides/install_and_upgrade/apache/install/oss/focal.html
+
+`sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 561F9B9CAC40B2F7`
+
+`sudo apt-get install -y apt-transport-https ca-certificates`
+
+`sudo sh -c 'echo deb https://oss-binaries.phusionpassenger.com/apt/passenger focal main > /etc/apt/sources.list.d/passenger.list'`
+
+`sudo apt-get update`
+
+`sudo apt-get install -y libapache2-mod-passenger`
+
+
+
+
+
+
+
 
  
