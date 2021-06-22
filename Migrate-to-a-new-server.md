@@ -58,8 +58,32 @@ https://www.phusionpassenger.com/docs/advanced_guides/install_and_upgrade/apache
 
 `sudo apt-get install -y libapache2-mod-passenger`
 
+## Configure logrotate
 
+Log rotation for the Rails app and for Apache. Add the following in a file /etc/logrotate.d/ratings:
 
+`/var/apps/ratings/shared/log/*log {
+    compress
+    daily
+    dateext
+    delaycompress
+    missingok
+    notifempty
+    olddir old
+    rotate 30
+    sharedscripts
+    postrotate
+        touch /var/apps/ratings/current/tmp/restart.txt
+    endscript
+}
+/var/log/apache2/*log {
+    missingok
+    notifempty
+    sharedscripts
+    postrotate
+        systemctl reload apache2 > /dev/null 2>/dev/null || true
+    endscript
+}`
 
 
 
