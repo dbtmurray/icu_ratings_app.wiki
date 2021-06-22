@@ -83,7 +83,8 @@ Log rotation for the Rails app and for Apache. Add the following in a file /etc/
     postrotate
         systemctl reload apache2 > /dev/null 2>/dev/null || true
     endscript
-}```
+}
+```
 
 `sudo mkdir -p /var/apps/ratings/shared/log`
 
