@@ -1,8 +1,4 @@
-
-
-## Upgrade Ruby and Rails
-
-This was the most involved part of the migration as the app was quite a few versions behind. [Upgrade Ruby and Rails](https://github.com/dbtmurray/icu_ratings_app/wiki/Upgrade-of-Ruby-and-Rails-2021)
+This page describes the admin work of installing and configuring the infrastructure that the Ratings app runs on: web servers, databases, etc.
 
 ## Provision a new server
 
