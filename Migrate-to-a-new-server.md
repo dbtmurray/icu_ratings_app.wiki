@@ -88,8 +88,43 @@ Log rotation for the Rails app and for Apache. Add the following in a file /etc/
 
 `sudo mkdir -p /var/apps/ratings/shared/log`
 
-## Install MariaDB (open-source up to date MySQL fork)
+## Install MariaDB
+
+MariaDB is an open-source up to date MySQL fork and should be a drop-in replacement for MySQL.
 
 https://www.digitalocean.com/community/tutorials/how-to-install-mariadb-on-ubuntu-20-04
 
 `sudo apt-get install mariadb-server`
+
+`sudo mysql_secure_installation` - say no to setting a new root password, yes to the other security questions (remove remote root access, remove anon users, remove test database)
+
+- add a new database user `admin`, with a secure password. Saved the password in my password manager.
+
+```sudo mariadb
+GRANT ALL ON *.* TO 'admin'@'localhost' IDENTIFIED BY '*********' WITH GRANT OPTION;
+flush privileges;
+exit
+```
+
+- skipped the step of setting the default encoding and collation. The modern versions of MariaDB use utfmb4 which should be fine for our purposes.
+
+log back in as admin
+`mariadb -uadmin -p`
+
+create ratings user and database. Pick a new secure password
+
+`GRANT ALL ON ratings_production.* to 'ratings'@localhost identified by '***********';`
+
+Add privileges for LOAD DATA INFILE:
+
+```update mysql.user set File_priv = 'Y' where User = 'ratings';
+flush privileges;
+```
+
+## Steps skipped from previous installation instructions
+
+Skipped installing Linode-Longview - I don't think we were using this.
+
+Skipped installing git, perl, python - system already has adequate versions
+
+Skipped installing Redis - not needed for the ratings app, I think
