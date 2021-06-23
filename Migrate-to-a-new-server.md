@@ -62,7 +62,8 @@ https://www.phusionpassenger.com/docs/advanced_guides/install_and_upgrade/apache
 
 Log rotation for the Rails app and for Apache. Add the following in a file /etc/logrotate.d/ratings:
 
-```/var/apps/ratings/shared/log/*log {
+```
+/var/apps/ratings/shared/log/*log {
     compress
     daily
     dateext
@@ -100,7 +101,8 @@ https://www.digitalocean.com/community/tutorials/how-to-install-mariadb-on-ubunt
 
 - add a new database user `admin`, with a secure password. Saved the password in my password manager.
 
-```sudo mariadb
+```
+sudo mariadb
 GRANT ALL ON *.* TO 'admin'@'localhost' IDENTIFIED BY '*********' WITH GRANT OPTION;
 flush privileges;
 exit
@@ -117,7 +119,8 @@ create ratings user and database. Pick a new secure password
 
 Add privileges for LOAD DATA INFILE:
 
-```update mysql.user set File_priv = 'Y' where User = 'ratings';
+```
+update mysql.user set File_priv = 'Y' where User = 'ratings';
 flush privileges;
 ```
 
