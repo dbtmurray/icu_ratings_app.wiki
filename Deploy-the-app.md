@@ -19,7 +19,7 @@ production:
   strict: false
 ```
 
-Add `config/secrets.yml`. Copied this from the old server for now, though some things are going to have to change. E.g. we will need to access the www database over the network, instead of on localhost. It's not clear to me if we need google and mailgun credentials yet. Anyway, the file looks like this, with sensitive parts removed:
+Add `config/secrets.yml`. Copied this from the old server for now, though some things are going to have to change. E.g. we will need to access the www database over the network, instead of on localhost. It's not clear to me if we need google and mailgun credentials yet. Anyway, the file looks like this, with sensitive parts redacted:
 
 ```
 www_db:
