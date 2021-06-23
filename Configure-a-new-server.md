@@ -1,8 +1,4 @@
-# Migrate to a new server
 
-In 2021 it was decided to upgrade the infrastructure the ratings machine ran on, for security and maintainability purposes. The old machine ran Centos 6, Ruby 2.2.1, and Rails 4.2.5, all of which were considered end-of-life several years ago. This page documents the steps taken for the upgrade.
-
-We'll mostly follow the guide from [Setup a Server](https://github.com/sanichi/icu_www_app/wiki/Setup-a-Server) and [Migrate an Application](https://github.com/sanichi/icu_www_app/wiki/Migrate-an-Application) but a few things will work differently given we're on a different Linux distribution.
 
 ## Upgrade Ruby and Rails
 
@@ -42,7 +38,6 @@ Apache config file is in /etc/apache2/apache2.conf: added `ServerName ratings2.i
 
 skipped vhost configuration as we are just intending to run the one site here right now.
 
-create a directory for the apps: `sudo mkdir -p /var/apps/ratings`
 
 ## Install Passenger
 
