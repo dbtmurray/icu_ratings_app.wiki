@@ -1,8 +1,12 @@
-# Deploying the ratings app
-
 We use `capistrano` to handle deployment, but we need to do some setup ourselves.
 
+## Add secrets
+
+Some secrets (passwords, etc.) do not live in version control and need to get manually copied to the right place.
+
 create a directory for the apps: `sudo mkdir -p /var/apps/ratings/shared/config`
+
+Note `shared/log` was created in the server configuration, when configuring logrotate.
 
 Add a file `config/database.yml`. Use the password for the ratings MySQL user, created in [Configure a new server](https://github.com/dbtmurray/icu_ratings_app/wiki/Configure-a-new-server).
 
@@ -36,3 +40,11 @@ www_db:
     secret: *******
     public: *******
 ```
+
+## Deploy with capistrano
+
+Back on the development machine:
+
+- update config/deploy/production.rb to point to the correct server and username
+- first line of it is now `server "139.162.157.165", user: "dmurray", roles: %w{web app db}`
+- update config/deploy.rb to use the correct branch (rails-upgrade instead of master). Edit the branch line to be `set :branch, "rails-upgrade"`
