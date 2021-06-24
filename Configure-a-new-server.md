@@ -17,10 +17,13 @@ Installed fail2ban: `sudo apt-get install fail2ban`. Left configuration at defau
 ## Install Ruby
 
 - allow installing ruby from brightbox packages. rbenv is also an option but takes ages (an hour?...)
-	- sudo apt-add-repository ppa:brightbox/ruby-ng
-- sudo apt-get update
+	- `sudo apt-add-repository ppa:brightbox/ruby-ng`
+- `sudo apt-get update`
 - install dependencies:
-	- sudo apt-get install -y autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdm-dev software-properties-common ruby2.6 ruby2.6-dev
+	- `sudo apt-get install -y autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdm-dev software-properties-common ruby2.6 ruby2.6-dev`
+- install bundler:
+        - `sudo gem install bundler`
+
 
 ## Install and Configure Apache
 
