@@ -10,6 +10,8 @@ Note `shared/log` was created in the server configuration, when configuring logr
 
 Add a file `config/database.yml`. Use the password for the ratings MySQL user, created in [Configure a new server](https://github.com/dbtmurray/icu_ratings_app/wiki/Configure-a-new-server).
 
+Mysql socket might not be in the specified location (even if that file exists, it seems...). Check with `mysqladmin -u admin -p variables | grep socket`
+
 ```
 production:
   adapter: mysql2
@@ -19,7 +21,7 @@ production:
   pool: 5
   username: ratings
   password: ***********
-  socket: /var/run/mysqld/mysql.sock
+  socket: /run/mysqld/mysql.sock
   strict: false
 ```
 
