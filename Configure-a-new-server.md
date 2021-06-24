@@ -35,7 +35,51 @@ sudo ufw allow 'Apache Secure'
 
 Apache config file is in /etc/apache2/apache2.conf: added `ServerName ratings2.icu.ie`. Skipped other config.
 
-skipped vhost configuration as we are just intending to run the one site here right now.
+Add a vhost file in /etc/apache2/sites-enabled/ratings.conf:
+
+```
+<VirtualHost *:80>
+    ServerName ratings.icu.ie
+    DocumentRoot /var/apps/ratings/current/public
+    PassengerMinInstances 1
+    CustomLog logs/ratings/access_log combined
+    ErrorLog logs/ratings/error_log
+
+    # Redirect all requests to the maintenance page if present
+    ErrorDocument 503 /system/maintenance.html
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !\.(css|gif|jpg|png)$
+    RewriteCond %{DOCUMENT_ROOT}/system/maintenance.html -f
+    RewriteCond %{REMOTE_ADDR} !^109\.149\.83\.48
+    RewriteCond %{SCRIPT_FILENAME} !maintenance.html
+    RewriteRule ^.*$ - [redirect=503,last]
+
+    # Allow compression on certain types.
+    AddOutputFilterByType DEFLATE text/html text/css application/x-javascript
+
+    <Directory /var/apps/ratings/current/public>
+        AllowOverride None
+        Order Allow,Deny
+        Allow from all
+    </Directory>
+
+    # As recommended in Rails Assets Gude...
+    <Location /assets/>
+        # Use of ETag is discouraged when Last-Modified is present
+        Header unset ETag
+        FileETag None
+        # RFC says only cache for 1 year
+        ExpiresActive On
+        ExpiresDefault "access plus 1 year"
+    </Location>
+RewriteCond %{SERVER_NAME} =ratings.icu.ie
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [L,NE,R=permanent]
+</VirtualHost>
+```
+
+Install some apache modules: `sudo a2enmod rewrite`; `sudo a2enmod headers`; `sudo a2enmod expires`
+
+Restart Apache: `sudo apache2ctl restart`
 
 
 ## Install Passenger
