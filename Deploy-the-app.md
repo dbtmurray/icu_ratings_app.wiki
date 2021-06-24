@@ -46,5 +46,6 @@ www_db:
 Back on the development machine:
 
 - update config/deploy/production.rb to point to the correct server and username
-- first line of it is now `server "139.162.157.165", user: "dmurray", roles: %w{web app db}`
+- first line of it is now `server "139.162.157.165", user: "deploy", roles: %w{web app db}`
+- ensure your SSH public key is authorized for access as the `deploy` user, i.e. add it to `/home/deploy/.ssh/authorized_keys` if not 
 - update config/deploy.rb to use the correct branch (rails-upgrade instead of master). Edit the branch line to be `set :branch, "rails-upgrade"`
