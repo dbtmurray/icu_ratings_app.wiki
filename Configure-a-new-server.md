@@ -40,12 +40,14 @@ sudo ufw allow 'Apache Secure'
 
 Apache config file is in /etc/apache2/apache2.conf: added `ServerName ratings2.icu.ie`. Skipped other config.
 
-Add a vhost file in /etc/apache2/sites-enabled/ratings.conf:
+Add a vhost file in /etc/apache2/sites-enabled/ratings.conf. Note that for now, it doesn't know that it will become ratings.icu.ie, and it doesn't support HTTPS. These to come later.
 
 ```
 <VirtualHost *:80>
-    ServerName ratings.icu.ie
+    # this will become ratings.icu.ie
+    ServerName 139.162.157.165
     DocumentRoot /var/apps/ratings/current/public
+    PassengerRuby /usr/bin/ruby2.6
     PassengerMinInstances 1
     CustomLog logs/ratings/access_log combined
     ErrorLog logs/ratings/error_log
@@ -63,12 +65,13 @@ Add a vhost file in /etc/apache2/sites-enabled/ratings.conf:
     AddOutputFilterByType DEFLATE text/html text/css application/x-javascript
 
     <Directory /var/apps/ratings/current/public>
-        AllowOverride None
-        Order Allow,Deny
-        Allow from all
+        #AllowOverride None
+        #Order Allow,Deny
+        Require all granted
+	Options -Multiviews
     </Directory>
 
-    # As recommended in Rails Assets Gude...
+    # As recommended in Rails Assets Guide...
     <Location /assets/>
         # Use of ETag is discouraged when Last-Modified is present
         Header unset ETag
@@ -77,8 +80,11 @@ Add a vhost file in /etc/apache2/sites-enabled/ratings.conf:
         ExpiresActive On
         ExpiresDefault "access plus 1 year"
     </Location>
-RewriteCond %{SERVER_NAME} =ratings.icu.ie
-RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [L,NE,R=permanent]
+# this will become ratings.icu.ie
+RewriteCond %{SERVER_NAME} =139.162.157.165
+
+# redirect http to https - disable until we have a SSL cert
+#RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [L,NE,R=permanent]
 </VirtualHost>
 ```
 
