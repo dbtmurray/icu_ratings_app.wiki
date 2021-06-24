@@ -78,5 +78,8 @@ The app previously ran on Ruby 2.2.1 and Rails 4.2.5. These versions were too ol
 - deprecation warning on update_attributes, changed to update
 - config.i18n.raise_on_missing_translation doesn't work after all. Not needed in this app, commented it out
 
-## Update Rails to 6.2
+## Update Rails to 6.1
 - couple more minor deprecation warnings
+    - `errors[attribute] << message` needs to be changed to `errors.add(attribute, message)`
+- database migrations need to have a version specified (found this out when deploying, not through the tests)
+    - `sed -i 's/ActiveRecord::Migration/ActiveRecord::Migration[4.2]/g' db/migrate/*rb` is hopefully going to be good enough for us
