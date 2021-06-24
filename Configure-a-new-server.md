@@ -122,3 +122,17 @@ Skipped installing Linode-Longview - I don't think we were using this.
 Skipped installing git, perl, python - system already has adequate versions
 
 Skipped installing Redis - not needed for the ratings app, I think
+
+## Add deployment user
+
+We're going to add a user called `deploy` which will not have superuser privileges but can update and run the ratings app.
+
+`sudo adduser deploy`
+
+- pick a secure password, recorded in my password manager
+
+- added my public key in /home/deploy/.ssh/authorized_keys
+
+`sudo chown -R deploy:deploy /var/apps/ratings`
+
+
