@@ -24,6 +24,11 @@ Installed fail2ban: `sudo apt-get install fail2ban`. Left configuration at defau
 - install bundler:
         - `sudo gem install bundler`
 
+## Create some directories for log files
+
+`sudo mkdir -p /etc/apache2/logs/ratings`
+
+`sudo mkdir -p /var/apps/ratings/shared/log`
 
 ## Install and Configure Apache
 
@@ -81,7 +86,6 @@ Install some apache modules: `sudo a2enmod rewrite`; `sudo a2enmod headers`; `su
 
 Restart Apache: `sudo apache2ctl restart`
 
-
 ## Install Passenger
 
 https://www.phusionpassenger.com/docs/advanced_guides/install_and_upgrade/apache/install/oss/focal.html
@@ -123,9 +127,14 @@ Log rotation for the Rails app and for Apache. Add the following in a file /etc/
         systemctl reload apache2 > /dev/null 2>/dev/null || true
     endscript
 }
+/etc/apache2/logs/ratings/*log {
+    missingok
+    notifempty
+    sharedscripts
+    endscript
+}
 ```
 
-`sudo mkdir -p /var/apps/ratings/shared/log`
 
 ## Install MariaDB
 
