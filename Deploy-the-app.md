@@ -21,7 +21,7 @@ production:
   pool: 5
   username: ratings
   password: ***********
-  socket: /run/mysqld/mysql.sock
+  socket: /run/mysqld/mysqld.sock
   strict: false
 ```
 
