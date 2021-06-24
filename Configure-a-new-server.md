@@ -89,7 +89,7 @@ MariaDB is an open-source up to date MySQL fork and should be a drop-in replacem
 
 https://www.digitalocean.com/community/tutorials/how-to-install-mariadb-on-ubuntu-20-04
 
-`sudo apt-get install mariadb-server`
+`sudo apt-get install -y mariadb-server libmariadb-dev`
 
 `sudo mysql_secure_installation` - say no to setting a new root password, yes to the other security questions (remove remote root access, remove anon users, remove test database)
 
