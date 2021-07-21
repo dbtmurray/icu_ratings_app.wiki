@@ -197,6 +197,8 @@ We're going to add a user called `deploy` which will not have superuser privileg
 
 `sudo chown -R deploy:deploy /var/apps/ratings`
 
+Add an environment variable to `/home/deploy/.profile` and one to `/home/deploy/.bashrc`: `export RAILS_ENV=production`
+
 ## Check crontab and add path
 
 As user `deploy`, run `crontab -l` - check that there are a bunch of scheduled tasks under a heading like
