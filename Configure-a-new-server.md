@@ -161,6 +161,10 @@ flush privileges;
 exit
 ```
 
+- also add that permission for the client: in `/etc/mysql/my.cnf` under `client-server` add `local-infile=1`
+
+- later we moved to having the database on a separate box - possibly that permission also needs to be added there to avoid errors like `Loading local data is disabled; this must be enabled on both the client and server sides.`
+
 - skipped the step of setting the default encoding and collation. The modern versions of MariaDB use utfmb4 which should be fine for our purposes.
 
 log back in as admin
