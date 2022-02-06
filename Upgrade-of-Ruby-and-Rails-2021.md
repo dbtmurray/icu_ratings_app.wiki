@@ -83,3 +83,4 @@ The app previously ran on Ruby 2.2.1 and Rails 4.2.5. These versions were too ol
     - `errors[attribute] << message` needs to be changed to `errors.add(attribute, message)`
 - database migrations need to have a version specified (found this out when deploying, not through the tests)
     - `sed -i 's/ActiveRecord::Migration/ActiveRecord::Migration[4.2]/g' db/migrate/*rb` is hopefully going to be good enough for us
+- any .js files that contain ERB syntax need to be renamed to .js.erb (not clear if this is only in Rails 6 but it was only caught there)
