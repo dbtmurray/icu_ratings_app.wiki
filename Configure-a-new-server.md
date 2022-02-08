@@ -140,6 +140,15 @@ Log rotation for the Rails app and for Apache. Add the following in a file /etc/
     endscript
 }
 ```
+## Install Perl modules
+
+Perl is still needed for some things
+
+`bin/export.pl` needed its shebang updated to point to `/usr/bin/perl`
+
+`sudo cpan` and follow installation instructions, you can configure automatically in sudo mode
+
+At the cpan prompt: `install YAML`, `install CAM::DBF` - you will need to enter your password several times
 
 
 ## Install MariaDB
