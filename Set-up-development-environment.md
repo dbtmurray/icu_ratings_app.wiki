@@ -26,7 +26,7 @@ To get this working on a modern Ubuntu:
 
 - create a `config/database.yml` based on `config/examples/database.yml` - socket file for me was at `/var/run/mysqld/mysqld.sock`
 
-- likewise `config/secrets.yml`
+- likewise `config/secrets.yml`. You may need to update the hasher to `hasher: "Digest::MD5.hexdigest(Digest::MD5.hexdigest(salt[0,15] + pass + salt[17,15]))"` - this maybe was meant to provide extra security through obscurity?
 
 -  [Install firefox from apt](https://www.omgubuntu.co.uk/2022/04/how-to-install-firefox-deb-apt-ubuntu-22-04#:%7E:text=Installing%20Firefox%20via%20Apt%20(Not%20Snap)&text=You%20add%20the%20Mozilla%20Team,%2C%20bookmarks%2C%20and%20other%20data) rather than snap - I couldn't get rspec/capybara to work with my default firefox install although it should be possible, and Capybara worked fine outside of rspec. Shouldn't be necessary on other distros.
 
