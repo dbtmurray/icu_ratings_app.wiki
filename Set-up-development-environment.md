@@ -2,7 +2,7 @@ To get this working on a modern Ubuntu:
 
 - git clone the repo
 
-- install asdf to manage Ruby versions. https://asdf-vm.com/guide/getting-started.html#_2-download-asdf
+- install [asdf](https://asdf-vm.com/guide/getting-started.html#_2-download-asdf) to manage Ruby versions. 
 
 - `asdf ruby install 2.6.10`
 
@@ -26,6 +26,6 @@ To get this working on a modern Ubuntu:
 
 - create a `config/database.yml` based on `config/examples/database.yml` - socket file for me was at `/var/run/mysqld/mysqld.sock`
 
-- install Firefox from apt rather than from snap store: follow the instructions at https://www.omgubuntu.co.uk/2022/04/how-to-install-firefox-deb-apt-ubuntu-22-04#:%7E:text=Installing%20Firefox%20via%20Apt%20(Not%20Snap)&text=You%20add%20the%20Mozilla%20Team,%2C%20bookmarks%2C%20and%20other%20data - I couldn't get rspec/capybara to work with my default firefox install although it should be possible, and Capybara worked fine outside of rspec.
+-  [Install firefox from apt](https://www.omgubuntu.co.uk/2022/04/how-to-install-firefox-deb-apt-ubuntu-22-04#:%7E:text=Installing%20Firefox%20via%20Apt%20(Not%20Snap)&text=You%20add%20the%20Mozilla%20Team,%2C%20bookmarks%2C%20and%20other%20data) rather than snap - I couldn't get rspec/capybara to work with my default firefox install although it should be possible, and Capybara worked fine outside of rspec. Shouldn't be necessary on other distros.
 
 - run some tests: `rspec spec/features/failures_spec.rb`
