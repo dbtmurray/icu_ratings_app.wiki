@@ -29,3 +29,5 @@ To get this working on a modern Ubuntu:
 -  [Install firefox from apt](https://www.omgubuntu.co.uk/2022/04/how-to-install-firefox-deb-apt-ubuntu-22-04#:%7E:text=Installing%20Firefox%20via%20Apt%20(Not%20Snap)&text=You%20add%20the%20Mozilla%20Team,%2C%20bookmarks%2C%20and%20other%20data) rather than snap - I couldn't get rspec/capybara to work with my default firefox install although it should be possible, and Capybara worked fine outside of rspec. Shouldn't be necessary on other distros.
 
 - run some tests: `rspec spec/features/failures_spec.rb`
+
+- if they look good, run all the tests: `rspec spec/`
